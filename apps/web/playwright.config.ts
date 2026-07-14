@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({ testDir: './tests', use: { baseURL: 'http://127.0.0.1:5173' }, webServer: [{ command: 'cargo run -p rust-template-api -- --seed-dev && cargo run -p rust-template-api', cwd: '../..', url: 'http://127.0.0.1:3000/api/health', reuseExistingServer: true }, { command: 'npm run dev -- --host 127.0.0.1', cwd: '.', url: 'http://127.0.0.1:5173', reuseExistingServer: true }] });

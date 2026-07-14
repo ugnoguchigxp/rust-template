@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    ports: ["3000:3000"]
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+    volumes: ["sqlite-data:/app/data"]
+  web:
+    image: node:22-bookworm
+    working_dir: /app
+    volumes: ["./apps/web:/app"]
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    ports: ["5173:5173"]
+volumes:
+  sqlite-data:
