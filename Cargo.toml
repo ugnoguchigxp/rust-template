@@ -1,4 +1,3 @@
 [workspace]
-members = ["apps/api"]
+members = ["apps/api", "variants/postgresql/api"]
 resolver = "2"
-
